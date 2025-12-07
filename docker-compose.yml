@@ -1,0 +1,31 @@
+version: '3.8'
+
+services:
+  koha:
+    build: .
+    container_name: koha_app
+    ports:
+      - "8081:8081"
+    depends_on:
+      - db
+    environment:
+      - KOHA_DB=koha_library
+      - KOHA_DB_USER=kohauser
+      - KOHA_DB_PASS=koha_db_pass
+    stdin_open: true
+    tty: true
+
+  db:
+    image: mariadb:10.11
+    container_name: koha_db
+    restart: always
+    environment:
+      MYSQL_ROOT_PASSWORD: rootpass
+      MYSQL_DATABASE: koha_library
+      MYSQL_USER: kohauser
+      MYSQL_PASSWORD: koha_db_pass
+    volumes:
+      - koha_db_data:/var/lib/mysql
+
+volumes:
+  koha_db_data:

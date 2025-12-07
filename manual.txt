@@ -1,0 +1,6 @@
+To rebuild the image:
+docker compose build --no-cache
+
+
+Then run:
+docker compose up
